@@ -1,0 +1,71 @@
+import Link from "next/link";
+
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const policies = [
+  {
+    id: "licensing",
+    title: "Licensing & Regulation",
+    body: "Qagela will operate under the applicable provincial gambling licence before real-money trading is enabled. The licensing pathway is documented in docs/regulatory/02-licensing-pathway.md.",
+  },
+  {
+    id: "resolution",
+    title: "Market Resolution",
+    body: "Every market resolves YES or NO from a pre-declared public source (IEC, SARB, Stats SA, World Rugby, SAWS and others). Disputes freeze settlement until they are reviewed.",
+  },
+  {
+    id: "responsible-gambling",
+    title: "Responsible Gambling",
+    body: "Deposit, wager and loss limits, reality checks, take-a-break and self-exclusion are part of the product, with support resources linked throughout.",
+  },
+];
+
+const legalDocs = [
+  { title: "Terms of Use", href: "/legal#terms", description: "The agreement between you and Qagela." },
+  { title: "Privacy & POPIA", href: "/legal#privacy", description: "How we handle your personal data under POPIA." },
+  { title: "Market Rules", href: "/legal#rules", description: "The rules that govern trading and payouts." },
+];
+
+export const metadata = { title: "Trust Centre" };
+
+export default function TrustPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-16">
+      <h1 className="text-3xl font-bold tracking-tight">Trust Centre</h1>
+      <p className="mt-2 text-muted-foreground">
+        Transparency, fairness and player protection are the foundation of Qagela.
+      </p>
+
+      <div className="mt-10 space-y-10">
+        {policies.map((p) => (
+          <section key={p.id} id={p.id} className="scroll-mt-24">
+            <h2 className="text-xl font-semibold tracking-tight">{p.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+          </section>
+        ))}
+
+        <section id="legal-docs" className="scroll-mt-24">
+          <h2 className="text-xl font-semibold tracking-tight">Legal documents</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {legalDocs.map((doc) => (
+              <Link key={doc.href} href={doc.href} className="block h-full">
+                <Card className="h-full transition-colors hover:border-emerald-700/40">
+                  <CardHeader className="gap-1">
+                    <CardTitle className="text-base">{doc.title}</CardTitle>
+                    <CardDescription>{doc.description}</CardDescription>
+                    <span className="text-sm font-medium text-emerald-700">Read more →</span>
+                  </CardHeader>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

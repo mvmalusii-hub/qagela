@@ -1,0 +1,7 @@
+{
+  "extends": "@qagela/config/src/typescript/base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}

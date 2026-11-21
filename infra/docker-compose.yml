@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qagela-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qagela
+      POSTGRES_PASSWORD: qagela
+      POSTGRES_DB: qagela
+    ports:
+      - "5432:5432"
+    volumes:
+      - qagela_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qagela -d qagela"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  qagela_pgdata:
