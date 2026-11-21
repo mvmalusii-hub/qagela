@@ -87,6 +87,7 @@ Open http://localhost:3000 (web) and http://localhost:3001 (admin).
 | `pnpm db:push`       | Push Prisma schema                   |
 | `pnpm db:seed`       | Seed the 40 markets                  |
 | `pnpm seed:markets`  | Seed via `scripts/seed-markets.ts`   |
+| `pnpm seed:users`    | Seed demo login users (`User`)        |
 | `pnpm db:studio`     | Open Prisma Studio                   |
 
 ## Environment variables
