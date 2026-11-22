@@ -75,6 +75,12 @@ Open http://localhost:3000 (web) and http://localhost:3001 (admin).
 > **Windows:** replace `cp infra/.env.example .env` with
 > `Copy-Item infra/.env.example .env`.
 
+## Deployment
+
+- **Local prod-like:** `docker compose -f docker-compose.prod.yml up --build`
+- **AWS:** see [`deploy/README.md`](deploy/README.md) — ECS Fargate + RDS (or App
+  Runner). CI builds & pushes images to ECR via `.github/workflows/deploy-ecr.yml`.
+
 ## Commands
 
 | Command              | Description                          |

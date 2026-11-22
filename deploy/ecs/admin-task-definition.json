@@ -1,0 +1,33 @@
+{
+  "family": "qagela-admin",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "<ECS_EXECUTION_ROLE_ARN>",
+  "taskRoleArn": "<ECS_TASK_ROLE_ARN>",
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "containerDefinitions": [
+    {
+      "name": "admin",
+      "image": "<AWS_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com/qagela-admin:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 3001, "protocol": "tcp" }],
+      "environment": [
+        { "name": "DATABASE_URL", "value": "<DATABASE_URL>" },
+        { "name": "FEATURE_REAL_MONEY", "value": "false" },
+        { "name": "CURRENCY_MODE", "value": "demo" },
+        { "name": "NODE_ENV", "value": "production" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/qagela-admin",
+          "awslogs-region": "<AWS_REGION>",
+          "awslogs-stream-prefix": "admin",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
