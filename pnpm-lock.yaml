@@ -24,6 +24,9 @@ importers:
       dotenv-cli:
         specifier: ^8.0.0
         version: 8.0.0
+      next:
+        specifier: 15.1.6
+        version: 15.1.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -72,10 +75,10 @@ importers:
         version: 10.7.0(postcss@8.5.33)
       eslint:
         specifier: ^9.17.0
-        version: 9.39.5(jiti@2.7.0)
+        version: 9.39.5(jiti@1.21.7)
       eslint-config-next:
         specifier: 15.1.6
-        version: 15.1.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+        version: 15.1.6(eslint@9.39.5(jiti@1.21.7))(typescript@5.9.3)
       postcss:
         specifier: ^8.4.49
         version: 8.5.33
@@ -166,10 +169,10 @@ importers:
         version: 10.7.0(postcss@8.5.33)
       eslint:
         specifier: ^9.17.0
-        version: 9.39.5(jiti@1.21.7)
+        version: 9.39.5(jiti@2.7.0)
       eslint-config-next:
         specifier: 15.1.6
-        version: 15.1.6(eslint@9.39.5(jiti@1.21.7))(typescript@5.9.3)
+        version: 15.1.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       postcss:
         specifier: ^8.4.49
         version: 8.5.33
