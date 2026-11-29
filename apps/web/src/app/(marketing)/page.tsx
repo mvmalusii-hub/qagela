@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { prisma } from "@qagela/db";
+import { LiveMarkets } from "@/components/market/LiveMarkets";
 import { Faq } from "@/components/marketing/Faq";
 import { Hero } from "@/components/marketing/Hero";
 import { MarketCard } from "@/components/marketing/MarketCard";
@@ -53,6 +54,16 @@ export default async function LandingPage() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="py-20">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 className="text-2xl font-semibold tracking-tight">Live markets</h2>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/markets">View all →</Link>
+          </Button>
+        </div>
+        <LiveMarkets />
       </section>
 
       <Faq />
