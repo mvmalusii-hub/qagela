@@ -1,8 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src";
 
 import { seedMarkets } from "../src/seed";
-
-const prisma = new PrismaClient();
 
 seedMarkets(prisma)
   .catch((error) => {

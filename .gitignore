@@ -25,3 +25,4 @@ Thumbs.db
 .idea/
 # Local scratch (embedded Postgres for local prod-like runs)
 .local-pg/
+.neon

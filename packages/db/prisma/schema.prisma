@@ -7,7 +7,15 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  // Neon: pooled URL for app queries, direct (unpooled) for migrations.
+  // See https://neon.com/docs/connect/connection-pooling — PgBouncer in
+  // transaction mode does not support session-level state, which Prisma
+  // Migrate / db push rely on.
+  //
+  // The app itself uses @prisma/adapter-neon (WebSocket transport) so the
+  // pooled URL works from any runtime; the direct URL stays for migrations.
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 enum Category {
