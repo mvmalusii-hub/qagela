@@ -9,7 +9,7 @@ const items = [
   },
   {
     q: "Is Qagela legal in South Africa?",
-    a: "Qagela is designed to operate within South Africa's gambling and consumer-protection frameworks — see the Trust Centre for licensing and responsible-gambling detail.",
+    a: "Qagela is a pre-launch demo and is not yet licensed. We are actively pursuing a South African provincial gambling licence; until it is granted the platform is demo-only and no real money is accepted. See the Trust Centre for licensing and responsible-gambling detail.",
   },
 ];
 

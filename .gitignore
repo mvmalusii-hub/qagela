@@ -23,3 +23,5 @@ yarn-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+# Local scratch (embedded Postgres for local prod-like runs)
+.local-pg/

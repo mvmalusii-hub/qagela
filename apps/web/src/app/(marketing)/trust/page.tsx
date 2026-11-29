@@ -11,7 +11,7 @@ const policies = [
   {
     id: "licensing",
     title: "Licensing & Regulation",
-    body: "Qagela will operate under the applicable provincial gambling licence before real-money trading is enabled. The licensing pathway is documented in docs/regulatory/02-licensing-pathway.md.",
+    body: "Qagela is NOT yet licensed. We are actively pursuing a South African provincial gambling licence, and until that licence is granted the platform runs in demo mode only: no real money can be deposited, wagered or withdrawn and all balances are simulated. The licensing pathway is documented in docs/regulatory/02-licensing-pathway.md.",
   },
   {
     id: "resolution",

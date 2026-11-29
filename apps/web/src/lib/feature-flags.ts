@@ -12,7 +12,7 @@ type Env = {
   CURRENCY_MODE?: string;
 };
 
-export function getFeatureFlags(env: Env = process.env) {
+export function getFeatureFlags(env: Env = process.env as Env) {
   const FEATURE_REAL_MONEY = env.FEATURE_REAL_MONEY === "true";
   const CURRENCY_MODE: CurrencyMode =
     env.CURRENCY_MODE === "real" ? "real" : "demo";

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HeartHandshake, Lock, Scale, ShieldCheck } from "lucide-react";
 
 const items = [
-  { icon: Scale, label: "Licensed & regulated", href: "/trust#licensing" },
+  { icon: Scale, label: "Licence application in progress", href: "/trust#licensing" },
   { icon: ShieldCheck, label: "Fair resolution", href: "/trust#resolution" },
   { icon: HeartHandshake, label: "Responsible gambling", href: "/trust#responsible-gambling" },
   { icon: Lock, label: "POPIA privacy", href: "/legal#privacy" },

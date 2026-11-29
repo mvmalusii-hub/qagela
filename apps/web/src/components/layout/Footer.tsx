@@ -10,6 +10,9 @@ export function Footer() {
             The South African prediction market. Back the outcome of real-world
             questions, priced in rands.
           </p>
+          <p className="mt-2 max-w-xs font-medium text-foreground">
+            Demo mode · no real money · actively pursuing a gambling licence.
+          </p>
         </div>
         <div className="flex flex-col gap-2">
           <Link href="/trust" className="transition-colors hover:text-foreground">
@@ -39,8 +42,10 @@ export function Footer() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Qagela. For entertainment and information —
-          not financial advice.
+          © {new Date().getFullYear()} Qagela. Demo only — no real money, and no
+          gambling licence has been granted yet; Qagela is actively pursuing a
+          South African licence. For entertainment and information — not
+          financial advice. 18+.
         </p>
       </div>
     </footer>

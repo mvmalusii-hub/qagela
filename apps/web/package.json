@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@qagela/db": "workspace:*",
+    "@qagela/ledger": "workspace:*",
     "@qagela/markets": "workspace:*",
     "@prisma/client": "^6.2.1",
     "@radix-ui/react-dialog": "^1.1.4",

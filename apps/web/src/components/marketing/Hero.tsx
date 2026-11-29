@@ -23,6 +23,10 @@ export function Hero() {
           <Link href="/how-it-works">How it works</Link>
         </Button>
       </div>
+      <p className="mx-auto mt-6 max-w-xl text-xs text-muted-foreground">
+        Demo preview — all prices and trades are simulated, no real money changes
+        hands. Qagela is actively pursuing a South African gambling licence.
+      </p>
     </section>
   );
 }

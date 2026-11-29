@@ -6,7 +6,9 @@ dashboard, an ops/admin console, and the shared packages — a pure CLOB +
 parimutuel pricing engine, a double-entry ledger, and the Prisma db — that
 power them.
 
-> **Status:** scaffold. Real money, KYC and auth are **stubs** behind env vars —
+> **Status:** pre-launch **demo**. No real money is accepted, held or paid out,
+> and **no gambling licence has been granted** — Qagela is actively pursuing a
+> South African provincial licence. KYC and auth are stubs behind env vars;
 > nothing is wired to live providers.
 
 ## Structure

@@ -116,13 +116,13 @@ a{color:inherit;text-decoration:none}
       <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
       <a class="btn btn-outline" href="#how-it-works">How it works</a>
     </div>
-    <p class="note">Running in demo mode · real-money trading is disabled</p>
+    <p class="note">Demo mode · no real money · Qagela is actively pursuing a gambling licence and is not yet licensed</p>
   </div>
 </section>
 
 <section class="trust-strip" id="trust">
   <div class="container">
-    <a class="trust-item" href="#trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a4 4 0 0 0 6 0L5 7z"/><path d="M19 7l-3 6a4 4 0 0 0 6 0l-3-6z"/></svg>Licensed &amp; regulated</a>
+    <a class="trust-item" href="#trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a4 4 0 0 0 6 0L5 7z"/><path d="M19 7l-3 6a4 4 0 0 0 6 0l-3-6z"/></svg>Licence application in progress</a>
     <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Fair resolution</div>
     <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9-9a5 5 0 0 1 8-4 5 5 0 0 1 10 0c-2 4.4-9 9-9 13z"/></svg>Responsible gambling</div>
     <div class="trust-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>POPIA privacy</div>
@@ -216,7 +216,7 @@ a{color:inherit;text-decoration:none}
     <div class="faq">
       <details open><summary>What is a prediction market?</summary><p>A market where you back whether a real-world question resolves YES or NO. The price reflects the crowd's implied probability.</p></details>
       <details><summary>How are prices set?</summary><p>Each market trades between R0.00 and R1.00. If a YES share costs 62c, the market implies a 62% chance of YES.</p></details>
-      <details><summary>Is Qagela legal in South Africa?</summary><p>Qagela is designed to operate within South Africa's gambling and consumer-protection frameworks — see the Trust Centre for licensing and responsible-gambling detail.</p></details>
+      <details><summary>Is Qagela legal in South Africa?</summary><p>Qagela is a pre-launch demo and is not yet licensed. We are actively pursuing a South African provincial gambling licence; until it is granted the platform is demo-only and no real money is accepted. See the Trust Centre for licensing and responsible-gambling detail.</p></details>
     </div>
   </div>
 </section>
@@ -257,7 +257,7 @@ a{color:inherit;text-decoration:none}
       </div>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Qagela · For entertainment and information — not financial advice.</div>
+  <div class="footer-bottom">© 2026 Qagela · Demo only — no real money · Qagela is actively pursuing a South African gambling licence and is not yet licensed · 18+ · For entertainment and information — not financial advice.</div>
 </footer>
 
 <script>
@@ -271,8 +271,29 @@ document.querySelectorAll('[data-closes]').forEach(function(card){
 });
 document.getElementById('waitlist-form').addEventListener('submit', function(e){
   e.preventDefault();
-  document.getElementById('waitlist-msg').style.display = 'block';
-  this.reset();
+  var form = this;
+  var msg = document.getElementById('waitlist-msg');
+  var email = document.getElementById('email').value;
+  var btn = form.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Joining…';
+  fetch('/api/waitlist', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email })
+  }).then(function(res){
+    msg.textContent = res.ok
+      ? "You're on the list! ✓"
+      : (res.status === 409 ? 'You are already on the list.' : 'Something went wrong — please try again.');
+    msg.style.display = 'block';
+    if (res.ok) form.reset();
+  }).catch(function(){
+    msg.textContent = 'Demo preview — this static page is not connected to the waitlist API. Use the live site to join.';
+    msg.style.display = 'block';
+  }).finally(function(){
+    btn.disabled = false;
+    btn.textContent = 'Join waitlist';
+  });
 });
 </script>
 </body>

@@ -10,7 +10,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <span className="text-lg font-bold tracking-tight">Qagela</span>
-          <Badge variant="outline">Beta</Badge>
+          <Badge variant="outline">Demo</Badge>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm md:flex">
@@ -36,7 +36,9 @@ export function Nav() {
 
         <div className="flex items-center gap-3">
           <span className="hidden text-xs text-muted-foreground sm:inline">
-            {featureFlags.realMoneyEnabled ? "Real money" : "Demo mode"}
+            {featureFlags.realMoneyEnabled
+              ? "Real money"
+              : "Demo · not licensed"}
           </span>
           <Button asChild size="sm" variant="outline">
             <Link href="/sign-in">Sign in</Link>

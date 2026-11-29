@@ -2,5 +2,11 @@
   "name": "@qagela/config",
   "version": "0.0.0",
   "private": true,
-  "files": ["src"]
+  "files": ["src"],
+  "exports": {
+    "./src/typescript/base.json": "./src/typescript/base.json",
+    "./src/typescript/nextjs.json": "./src/typescript/nextjs.json",
+    "./src/eslint/next.mjs": "./src/eslint/next.mjs",
+    "./src/tailwind": "./src/tailwind.ts"
+  }
 }
