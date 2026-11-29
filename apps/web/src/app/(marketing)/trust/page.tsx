@@ -11,17 +11,22 @@ const policies = [
   {
     id: "licensing",
     title: "Licensing & Regulation",
-    body: "Qagela is NOT yet licensed. We are actively pursuing a South African provincial gambling licence, and until that licence is granted the platform runs in demo mode only: no real money can be deposited, wagered or withdrawn and all balances are simulated. The licensing pathway is documented in docs/regulatory/02-licensing-pathway.md.",
+    body: "Qagela is NOT yet licensed. We are actively pursuing a South African provincial gambling licence, and until that licence is granted the platform runs in demo mode only: no real money can be deposited, wagered or withdrawn and all balances are simulated. See /legal for the full demo notice.",
   },
   {
     id: "resolution",
     title: "Market Resolution",
-    body: "Every market resolves YES or NO from a pre-declared public source (IEC, SARB, Stats SA, World Rugby, SAWS and others). Disputes freeze settlement until they are reviewed.",
+    body: "Every market resolves YES or NO from a pre-declared public source (IEC, SARB, Stats SA, World Rugby, SAWS and others), confirmed by the close date shown on the market page. Disputes freeze settlement until reviewed.",
   },
   {
     id: "responsible-gambling",
-    title: "Responsible Gambling",
-    body: "Deposit, wager and loss limits, reality checks, take-a-break and self-exclusion are part of the product, with support resources linked throughout.",
+    title: "Responsible Gambling (18+)",
+    body: "Qagela is 18+ only. In this demo no real money changes hands, so deposit/wager limits, reality checks, take-a-break and self-exclusion are not yet live in the product — they will be provided before any real-money launch. If gambling stops being fun: National Responsible Gambling Programme helpline 0860 006 008.",
+  },
+  {
+    id: "demo-guide",
+    title: "How to evaluate this demo",
+    body: "Browse /markets and filter by category, search a term, or sort by closing soon / volume / price. Open any market to see its rules, resolution source, absolute close date, mechanism and fees. Place a demo order in TradePanel (in-memory, resets on restart). Submit the waitlist form to see a persistent database write. Sign up / sign in to see the protected dashboard. Nothing here accepts real money.",
   },
 ];
 

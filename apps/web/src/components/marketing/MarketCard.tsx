@@ -16,7 +16,9 @@ export interface MarketCardProps {
   question: string;
   category: MarketCategory;
   yesPriceCents: number;
+  volumeCents?: number;
   closesAt: Date | string;
+  closesAtLabel?: string;
   href?: string;
 }
 
@@ -30,7 +32,9 @@ export function MarketCard({
   question,
   category,
   yesPriceCents,
+  volumeCents = 0,
   closesAt,
+  closesAtLabel,
   href = "#",
 }: MarketCardProps) {
   const probability = Math.min(100, Math.max(0, yesPriceCents));
@@ -64,6 +68,8 @@ export function MarketCard({
           </div>
           <p className="text-xs text-muted-foreground">
             Closes in {days} day{days === 1 ? "" : "s"}
+            {closesAtLabel ? ` · ${closesAtLabel}` : ""}
+            {volumeCents > 0 ? ` · Volume R${(volumeCents / 100).toFixed(2)}` : ""}
           </p>
         </CardContent>
       </Card>

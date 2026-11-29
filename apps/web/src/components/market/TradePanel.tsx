@@ -66,7 +66,12 @@ export function TradePanel({
     <div className="rounded-xl border p-6">
       <h3 className="font-semibold text-foreground">Trade</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        Demo order book (in-memory) — buy or sell YES, priced in cents.
+        Demo order book (in-memory) — simulated only, no real money. Either fill
+        against the book or rest your order.
+      </p>
+      <p className="mt-2 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground" aria-live="polite">
+        Estimated cost: R{((Number(priceCents) || 0) * (Number(quantity) || 0)) / 100} ·
+        You would receive R{(Number(quantity) || 0)} if YES wins.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-3">
@@ -129,11 +134,11 @@ export function TradePanel({
           )}
           {result.remainingQuantity > 0 && (
             <p className="text-xs text-muted-foreground">
-              Resting remainder: {result.remainingQuantity}
+              Resting (unfilled) remainder: {result.remainingQuantity}
             </p>
           )}
           <p className="text-xs text-muted-foreground">
-            Escrow journal entries: {result.escrowJournal.length} (balanced)
+            Escrow locked for both sides ({result.escrowJournal.length} balanced entries).
           </p>
         </div>
       ) : null}

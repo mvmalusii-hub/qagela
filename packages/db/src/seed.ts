@@ -6,32 +6,34 @@ type SeedMarket = {
   description: string;
   category: Category;
   yesPriceCents: number;
-  closesInDays: number;
+  /** Absolute close date (SAST) — never derived from "now" so re-seeding
+   *  and real-world progress never shift deadlines. */
+  closesAt: string;
+  volumeCents: number;
   resolutionSource: string;
 };
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-// 40 realistic South African markets (8 per category).
+// 40 realistic South African markets (8 per category) with absolute close dates.
 // `yesPriceCents` is the YES-share price (0-100) = implied probability %.
 const markets: SeedMarket[] = [
-  // --- Politics (8) ---
   {
     id: "anc-outright-majority",
     question: "Will the ANC win an outright majority in the next general election?",
     description: "Resolves YES if the ANC wins 50% or more of National Assembly seats outright at the next election.",
     category: "POLITICS",
     yesPriceCents: 42,
-    closesInDays: 200,
+    closesAt: "2027-06-16T22:00:00.000Z",
+    volumeCents: 22445,
     resolutionSource: "Independent Electoral Commission (IEC) official results",
   },
   {
     id: "gnu-intact-2026",
     question: "Will the Government of National Unity still be intact on 31 December 2026?",
-    description: "Resolves YES if the GNU signatories remain in the coalition through 31 December 2026.",
+    description: "Resolves YES if a GNU coalition government remains in place through 31 December 2026, defined as the ANC, DA, IFP and other signatories continuing to hold cabinet seats under the same agreement.",
     category: "POLITICS",
     yesPriceCents: 55,
-    closesInDays: 41,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 24733,
     resolutionSource: "Presidency of South Africa official announcements",
   },
   {
@@ -40,16 +42,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a bill establishing a basic income grant is signed into law by 31 December 2027.",
     category: "POLITICS",
     yesPriceCents: 30,
-    closesInDays: 406,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 16649,
     resolutionSource: "Parliament of South Africa / Government Gazette",
   },
   {
     id: "nhi-implemented-2028",
     question: "Will the National Health Insurance be fully implemented by the end of 2028?",
-    description: "Resolves YES if the NHI is operational as the sole purchaser of health services by 31 December 2028.",
+    description: "Resolves YES if, by 31 December 2028, the NHI Fund is operational as the sole purchaser of public health services as defined in the NHI Act and government implementation notices.",
     category: "POLITICS",
     yesPriceCents: 25,
-    closesInDays: 770,
+    closesAt: "2028-12-31T00:00:00+02:00",
+    volumeCents: 49085,
     resolutionSource: "Department of Health / NHI Fund",
   },
   {
@@ -58,7 +62,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the EFF wins more than 5% of the national vote at the next election.",
     category: "POLITICS",
     yesPriceCents: 58,
-    closesInDays: 200,
+    closesAt: "2027-06-16T22:00:00.000Z",
+    volumeCents: 36705,
     resolutionSource: "Independent Electoral Commission (IEC) official results",
   },
   {
@@ -67,7 +72,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if Cyril Ramaphosa is still the President of South Africa on 31 December 2026.",
     category: "POLITICS",
     yesPriceCents: 65,
-    closesInDays: 41,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 2154,
     resolutionSource: "Presidency of South Africa",
   },
   {
@@ -76,7 +82,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a motion of no confidence in the President is passed by the National Assembly in 2026.",
     category: "POLITICS",
     yesPriceCents: 18,
-    closesInDays: 150,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 14668,
     resolutionSource: "Parliament of South Africa",
   },
   {
@@ -85,18 +92,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the next national election is held in 2029 as scheduled.",
     category: "POLITICS",
     yesPriceCents: 80,
-    closesInDays: 1000,
+    closesAt: "2029-05-31T00:00:00+02:00",
+    volumeCents: 46615,
     resolutionSource: "Independent Electoral Commission (IEC)",
   },
-
-  // --- Economy (8) ---
   {
     id: "sarb-rate-cut-q1-2026",
     question: "Will the SARB cut the repo rate again in Q1 2026?",
     description: "Resolves YES if the SARB reduces the repo rate at least once between 1 January and 31 March 2026.",
     category: "ECONOMY",
     yesPriceCents: 60,
-    closesInDays: 100,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 31862,
     resolutionSource: "SARB Monetary Policy Committee statement",
   },
   {
@@ -105,16 +112,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if any Stats SA headline CPI print in 2026 comes in below 4.5% year-on-year.",
     category: "ECONOMY",
     yesPriceCents: 45,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 13171,
     resolutionSource: "Statistics South Africa (Stats SA) CPI release",
   },
   {
     id: "zar-below-r18-2026",
     question: "Will the rand strengthen below R18.00/USD at any point in 2026?",
-    description: "Resolves YES if USD/ZAR trades below 18.00 at any point during 2026.",
+    description: "Resolves YES if the SARB daily USD/ZAR closing rate (fiat exchange rate) is below R18.00 on any trading day in 2026.",
     category: "ECONOMY",
     yesPriceCents: 48,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 13028,
     resolutionSource: "SARB / market data (LSEG)",
   },
   {
@@ -123,7 +132,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if no load-shedding is implemented for the full 2026 calendar year.",
     category: "ECONOMY",
     yesPriceCents: 70,
-    closesInDays: 41,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 5051,
     resolutionSource: "Eskom / CSIR energy data",
   },
   {
@@ -132,7 +142,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if annual real GDP growth for 2026 exceeds 1.5%.",
     category: "ECONOMY",
     yesPriceCents: 40,
-    closesInDays: 250,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 27669,
     resolutionSource: "Stats SA GDP release",
   },
   {
@@ -141,7 +152,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if any QLFS print in 2026 shows unemployment below 30%.",
     category: "ECONOMY",
     yesPriceCents: 35,
-    closesInDays: 300,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 33790,
     resolutionSource: "Stats SA Quarterly Labour Force Survey",
   },
   {
@@ -150,7 +162,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the repo rate is unchanged over the first half of 2026.",
     category: "ECONOMY",
     yesPriceCents: 30,
-    closesInDays: 150,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 3034,
     resolutionSource: "SARB Monetary Policy Committee statements",
   },
   {
@@ -159,17 +172,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the inland retail price of 95-octane petrol falls below R20/litre in 2026.",
     category: "ECONOMY",
     yesPriceCents: 55,
-    closesInDays: 200,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 35560,
     resolutionSource: "Department of Mineral Resources & Energy (DMRE)",
   },
-  // --- Sport (8) ---
   {
     id: "springboks-rwc-2027",
     question: "Will the Springboks win the 2027 Rugby World Cup?",
     description: "Resolves YES if South Africa wins the 2027 Rugby World Cup final.",
     category: "SPORT",
     yesPriceCents: 55,
-    closesInDays: 330,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 31693,
     resolutionSource: "World Rugby official results",
   },
   {
@@ -178,7 +192,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if any SA franchise wins the 2025/26 United Rugby Championship title.",
     category: "SPORT",
     yesPriceCents: 40,
-    closesInDays: 200,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 33770,
     resolutionSource: "United Rugby Championship official standings",
   },
   {
@@ -187,7 +202,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if South Africa wins the 2027 ICC Cricket World Cup.",
     category: "SPORT",
     yesPriceCents: 25,
-    closesInDays: 360,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 33518,
     resolutionSource: "ICC official results",
   },
   {
@@ -196,7 +212,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if Kaizer Chiefs or Orlando Pirates finish top of the 2025/26 Premiership.",
     category: "SPORT",
     yesPriceCents: 50,
-    closesInDays: 150,
+    closesAt: "2027-04-27T22:00:00.000Z",
+    volumeCents: 19336,
     resolutionSource: "Premier Soccer League official table",
   },
   {
@@ -205,7 +222,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if South Africa qualifies for the 2027 AFCON tournament.",
     category: "SPORT",
     yesPriceCents: 62,
-    closesInDays: 250,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 10275,
     resolutionSource: "CAF qualification standings",
   },
   {
@@ -214,7 +232,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if South Africa wins the 2026 Rugby Championship.",
     category: "SPORT",
     yesPriceCents: 45,
-    closesInDays: 120,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 36637,
     resolutionSource: "SANZAAR official results",
   },
   {
@@ -223,7 +242,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a South African wins the men's or women's 2027 Comrades Marathon.",
     category: "SPORT",
     yesPriceCents: 70,
-    closesInDays: 200,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 29197,
     resolutionSource: "Comrades Marathon Association",
   },
   {
@@ -232,18 +252,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if Akani Simbine wins any medal (100m/relay) at the 2026 World Championships.",
     category: "SPORT",
     yesPriceCents: 35,
-    closesInDays: 250,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 20078,
     resolutionSource: "World Athletics official results",
   },
-
-  // --- Culture (8) ---
   {
     id: "tyla-grammy-2026",
     question: "Will Tyla win a Grammy Award in 2026?",
     description: "Resolves YES if Tyla wins a Grammy at the 2026 ceremony.",
     category: "CULTURE",
     yesPriceCents: 45,
-    closesInDays: 70,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 39273,
     resolutionSource: "Recording Academy official winners",
   },
   {
@@ -252,7 +272,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if an Amapiano track tops the UK Official Singles Chart at any point in 2026.",
     category: "CULTURE",
     yesPriceCents: 35,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 31885,
     resolutionSource: "Official Charts Company",
   },
   {
@@ -261,7 +282,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if UNESCO inscribes a new South African site by the end of 2027.",
     category: "CULTURE",
     yesPriceCents: 40,
-    closesInDays: 400,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 16295,
     resolutionSource: "UNESCO World Heritage Committee",
   },
   {
@@ -270,7 +292,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a SA-produced series appears in Netflix's weekly Global Top 10 during 2026.",
     category: "CULTURE",
     yesPriceCents: 55,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 14245,
     resolutionSource: "Netflix Top 10 website",
   },
   {
@@ -279,7 +302,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a South African feature wins any Academy Award at the 2027 ceremony.",
     category: "CULTURE",
     yesPriceCents: 30,
-    closesInDays: 300,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 25690,
     resolutionSource: "Academy Awards official results",
   },
   {
@@ -288,7 +312,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a South African artist appears as a headliner on the 2027 Coachella lineup.",
     category: "CULTURE",
     yesPriceCents: 25,
-    closesInDays: 400,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 17969,
     resolutionSource: "Coachella official lineup announcement",
   },
   {
@@ -297,7 +322,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if a new South African stand-up comedy special premieres on Netflix in 2026.",
     category: "CULTURE",
     yesPriceCents: 50,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 48578,
     resolutionSource: "Netflix announcements",
   },
   {
@@ -306,17 +332,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the Cape Town International Jazz Festival is staged in 2027.",
     category: "CULTURE",
     yesPriceCents: 55,
-    closesInDays: 300,
+    closesAt: "2027-12-31T00:00:00+02:00",
+    volumeCents: 44358,
     resolutionSource: "Festival organisers' official announcement",
   },
-  // --- Weather (8) ---
   {
     id: "cape-winter-rain-2026",
     question: "Will Cape Town record above-average rainfall for the 2026 winter?",
-    description: "Resolves YES if the 2026 winter (Jun-Aug) rainfall in Cape Town exceeds the long-term average per SAWS.",
+    description: "Resolves YES if Jun-Aug 2026 rainfall in Cape Town is above the 1991-2020 mean, as reported by SAWS.",
     category: "WEATHER",
     yesPriceCents: 45,
-    closesInDays: 250,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 25597,
     resolutionSource: "SAWS seasonal rainfall summary",
   },
   {
@@ -325,16 +352,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if December 2026 is Johannesburg's warmest December on record.",
     category: "WEATHER",
     yesPriceCents: 30,
-    closesInDays: 41,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 2571,
     resolutionSource: "SAWS climate records",
   },
   {
     id: "kzn-major-flood-2026",
     question: "Will KwaZulu-Natal experience a major flood event in the 2026 rainy season?",
-    description: "Resolves YES if a disaster-level flood is declared in KZN during the 2026 rainy season.",
+    description: "Resolves YES if the national government declares a national state of disaster in response to flooding in KwaZulu-Natal during 2026, as published in the Government Gazette.",
     category: "WEATHER",
     yesPriceCents: 50,
-    closesInDays: 300,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 38883,
     resolutionSource: "SAWS / Co-operative Governance & Traditional Affairs",
   },
   {
@@ -343,7 +372,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if the Western Cape imposes Level 4 or higher water restrictions at any point in 2026.",
     category: "WEATHER",
     yesPriceCents: 40,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 5473,
     resolutionSource: "City of Cape Town / Department of Water & Sanitation",
   },
   {
@@ -352,16 +382,18 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if Durban records its wettest calendar month on record during 2026.",
     category: "WEATHER",
     yesPriceCents: 35,
-    closesInDays: 250,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 11027,
     resolutionSource: "SAWS climate records",
   },
   {
     id: "ec-severe-drought-2026",
     question: "Will the Eastern Cape experience a severe drought in 2026?",
-    description: "Resolves YES if a severe drought is officially declared in the Eastern Cape during 2026.",
+    description: "Resolves YES if a provincial or national drought disaster is formally declared for the Eastern Cape during 2026 by the competent authority and published in the Government Gazette.",
     category: "WEATHER",
     yesPriceCents: 45,
-    closesInDays: 250,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 34314,
     resolutionSource: "SAWS / Department of Water & Sanitation",
   },
   {
@@ -370,7 +402,8 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if measurable snowfall is recorded in Gauteng at any point in 2026.",
     category: "WEATHER",
     yesPriceCents: 20,
-    closesInDays: 210,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 44313,
     resolutionSource: "SAWS observations",
   },
   {
@@ -379,16 +412,14 @@ const markets: SeedMarket[] = [
     description: "Resolves YES if SAWS confirms the 2026/27 summer season as the hottest on record nationwide.",
     category: "WEATHER",
     yesPriceCents: 40,
-    closesInDays: 350,
+    closesAt: "2026-12-31T00:00:00+02:00",
+    volumeCents: 7339,
     resolutionSource: "SAWS seasonal climate summary",
   },
 ];
 
 export async function seedMarkets(client: PrismaClient): Promise<void> {
-  const now = Date.now();
-
   for (const m of markets) {
-    const closesAt = new Date(now + m.closesInDays * DAY_MS);
     const data = {
       question: m.question,
       description: m.description,
@@ -396,25 +427,18 @@ export async function seedMarkets(client: PrismaClient): Promise<void> {
       status: "OPEN" as const,
       yesPriceCents: m.yesPriceCents,
       noPriceCents: 100 - m.yesPriceCents,
-      closesAt,
+      volumeCents: m.volumeCents,
+      closesAt: new Date(m.closesAt),
       resolutionSource: m.resolutionSource,
     };
-
     await client.market.upsert({
       where: { slug: m.id },
       update: data,
       create: { id: m.id, slug: m.id, ...data },
     });
   }
-
   const count = await client.market.count();
-  const byCategory = await client.market.groupBy({
-    by: ["category"],
-    _count: { _all: true },
-  });
-
+  const byCategory = await client.market.groupBy({ by: ["category"], _count: { _all: true } });
   console.log(`Seeded ${count} markets.`);
-  for (const row of byCategory) {
-    console.log(`  - ${row.category}: ${row._count._all}`);
-  }
+  for (const row of byCategory) console.log(`  - ${row.category}: ${row._count._all}`);
 }
