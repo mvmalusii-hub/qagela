@@ -24,16 +24,6 @@ export interface LiveMarketRow {
   status: string;
 }
 
-const secret = process.env.NEON_REALTIME_SECRET;
-
-export const realtime = createRealtime({
-  secret: secret ?? "",
-  // `db` is the dbname in the Postgres connection string (see /workspace/.env).
-  db: "neondb",
-  // Surface full Postgres errors in dev only; never in production.
-  debugMode: process.env.NODE_ENV === "development",
-});
-
 // The live query: open market prices, in the same bucket order the static
 // /api/markets route uses (closesAt ascending). Identifiers are quoted
 // because PostgreSQL folds unquoted identifiers to lowercase, while Prisma
@@ -43,7 +33,24 @@ export const marketsLiveQuery = rawSql<LiveMarketRow>(
   `SELECT id, question, "yesPriceCents", "noPriceCents", "volumeCents", status FROM "Market" ORDER BY "closesAt" ASC`
 );
 
-/** Seal the markets live query for the browser (cheap: local Web Crypto). */
+/** Seal the markets live query for the browser (cheap: local Web Crypto).
+ *
+ * Constructed lazily: `createRealtime` validates its secret at module scope,
+ * which would crash `next build` page-collection in CI / preview builds that
+ * run with no env vars at all. The route also gates on the secret and returns
+ * 503, so build-time import must never throw.
+ */
 export async function sealMarketsQuery() {
+  const secret = process.env.NEON_REALTIME_SECRET;
+  if (!secret) return null;
+
+  const realtime = createRealtime({
+    secret,
+    // `db` is the dbname in the Postgres connection string (see /workspace/.env).
+    db: "neondb",
+    // Surface full Postgres errors in dev only; never in production.
+    debugMode: process.env.NODE_ENV === "development",
+  });
+
   return realtime.seal({ query: marketsLiveQuery });
 }
